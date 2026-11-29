@@ -16,13 +16,13 @@
 
 | 項目 | キー | 出どころ | 単位・注意 |
 |---|---|---|---|
-| 日経平均・TOPIX・グロース250 終値 | `nk` `tp` `gr` | https://finance.matsui.co.jp/stock/index | 更新日時が今日の15:30（終値）になっていること。場中の値は使わない（`nk` は上の道具でも取れる） |
+| 日経平均・TOPIX・グロース250 終値 | `nk` `tp` `gr` | https://finance.matsui.co.jp/stock/index（読めないときは株探スマホ版 https://s.kabutan.jp/stocks/0010/ TOPIX・https://s.kabutan.jp/stocks/0012/ グロース250。PC版 kabutan.jp は読めない） | 更新日時が今日の15:30（終値）になっていること。場中の値（例：09:50）は使わない。株探は古い写しが返ることがあるので、時刻が15:30でなければ入れずにゆうやに聞く（`nk` は上の道具でも取れる） |
 | 騰落レシオ（25日・プライム） | `adr25` | 上の道具。だめなら https://stock-marketdata.com/advance-decline-tse-prime-market | |
 | 空売り比率（東証全体） | `short` | https://stock-marketdata.com/karauri.html | % |
 | 日経VI | `nvi` | 上の道具。だめなら https://stock-marketdata.com/vi.html | |
 | 日経平均 予想PER・EPS・PBR・配当利回り | `nk_per_f` `nk_eps` `nk_pbr` `nk_dy` | 上の道具。だめなら https://stock-marketdata.com/kabukashihyo.html | ページの場合は「加重平均」の列を使う（「指数」の列ではない）。`nk_bps` は `nk ÷ nk_pbr` を小数2桁で |
 | 裁定買い残（株数） | `arb_buy` | https://stock-marketdata.com/saiteitorihiki.html | **万株**（8億1,863万株 → 81863）。数日遅れで出るので、出ている最新日の行に入れる |
-| プライム・グロース全銘柄のPER・PBR | `pr_*` `gm_*` | まだ取れる場所がない | 入れない |
+| 日経平均 実績PER・プライム/グロース全銘柄のPER・PBR | `nk_per_t` `pr_per_t` `pr_per_f` `pr_pbr` `gm_per_t` `gm_per_f` `gm_pbr` | 日経電子版「国内の株式指標・東証」 https://www.nikkei.com/markets/kabu/japanidx/ | WebFetch は断られる（robots）ので、**ゆうやのPCの内蔵ブラウザ**（`mcp__remote-devices__Claude_Browser__preview_start` → `get_page_text`）で読む。内蔵ブラウザにつながらない日だけ WebSearch（allowed_domains: nikkei.com）の抜粋を使う。「株価収益率（連結決算ベース）」の**前期基準**が実績PER、予想が予想PER。PBRは「純資産倍率」の表。見出しの「（D日）」が今日の日付と合っていること。合わなければ入れずに、ゆうやに聞く。日経平均の予想PER・PBRが上の道具の値と合っているかも見比べる |
 
 - 今日のPERがまだ出ていないとき：`nk_per_f = nk ÷ 前日のnk_eps`、`nk_pbr = nk ÷ 前日のnk_bps` で推計し、`val_est: 1` を付ける。翌日以降に正式値が出たら正式値に入れ替えて `val_est: 0`
 - 騰落レシオ・空売り比率・日経VIが18:40にまだ出ていなければ、その項目は渡さない（次回に埋める）
@@ -48,6 +48,8 @@
 ### 松井証券のお客さんの信用評価損益率（毎日・`matsui`）
 
 - https://www.matsui.co.jp/market/ の「信用残速報（松井証券内）」。ログインはいらない
+- WebFetch は古い写し（数日前の日付）を返すことがある。日付が前の営業日より古ければ、内蔵ブラウザで開き直して読む（11/24の分は WebFetch だと11/20のままだった）
+- 毎日必ず確かめる。まだ入っていない日付がページに出ていれば入れる。ブラウザで見ても古いままなら入れずに、ゆうやに伝える
 - ページに書いてある日付で入れる（`buy_pl` 買い方、`sell_pl` 売り方、%）。年が書いていないので今年として扱う
 
 ## 3. 書き込む
@@ -67,7 +69,7 @@ python3 scripts/update_board.py matsui '{"date":"YYYY-MM-DD","buy_pl":...,"sell_
 1. `python3 scripts/update_board.py check` で最新行を見直す
 2. `git diff --stat` で `market-data.js`（と必要なら `market.html`）だけが変わっていることを確かめる
 3. コミットメッセージ：`マーケット指標を更新（日本M/D・米国M/D）`。main に push する
-4. 1〜2分後に https://lunacoagents.github.io/market-data.js に今日の日付が出ていることを確かめる
+4. 1〜2分後に https://investclub.lunaaiagents.com/market-data.js に今日の日付が出ていることを確かめる
 
 ## 5. 報告
 
