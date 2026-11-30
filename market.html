@@ -1572,8 +1572,8 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
     let L = [
       [9, `🌸ルナとしおりの市況メモ（${md(r.date)}）`],
       r.nk != null ? [9, `ルナ🌙「日経平均は${n0(r.nk)}円（${sp(r.nk_pct)}）だったよ！」`] : null,
-      r.adr25 != null && r.nvi != null ? [7, `しおり📘「騰落レシオ${fx(r.adr25, 1)}、日経VI${fx(r.nvi, 1)}」`] : null,
       r.nk_per_f != null && r.nk_pbr != null ? [5, `しおり📘「予想PER${fx(r.nk_per_f, 1)}倍、PBR${fx(r.nk_pbr, 2)}倍${r.val_est === 1 ? '（推計）' : ''}」`] : null,
+      r.adr25 != null && r.nvi != null ? [7, `しおり📘「騰落レシオ${fx(r.adr25, 1)}、日経VI${fx(r.nvi, 1)}」`] : null,
       m && m.buy_pl != null ? [6, `しおり📘「信用評価損益率（買い方）${fx(m.buy_pl, 2).replace('-', '−')}%${m.date !== r.date ? '（' + md(m.date) + '）' : ''}」`] : null,
       [8, `ルナ🌙「底打ちサインは${n}/7点灯 ${moons}」`],
       [9, '#LUNA学園 #投資部']
