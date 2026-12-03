@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>たくみ（匠）接骨院｜東大宮駅徒歩3分・平日夜21時まで</title>
+<style>
+:root{
+--navy:#0b1a2b; --navy2:#1c3b5e; --gold:#b98d4f; --gold2:#e4c48a;
+--bg:#f6f4ef; --card:#ffffff; --text:#22303f; --muted:#5c6b7a;
+--shadow:0 20px 40px rgba(11,26,43,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);line-height:1.85}
+img{display:block;max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+/* ===== デモ注記バナー ===== */
+.demo-banner{background:#8c2f26;color:#fff;text-align:center;padding:14px 18px;font-weight:700;font-size:15px;line-height:1.7}
+.demo-banner small{display:block;font-weight:400;font-size:13px;opacity:.92}
+
+/* ===== Nav ===== */
+nav{background:var(--navy)}
+nav.wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{color:#fff;font-weight:800;letter-spacing:.1em;font-size:16px}
+.logo span{color:var(--gold2)}
+nav ul{display:flex;gap:24px;list-style:none}
+nav a{color:#dbe5ef;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--gold2)}
+.nav-tel{background:var(--gold);color:#fff!important;padding:7px 18px;border-radius:999px;font-weight:700}
+@media (max-width:720px){nav ul li:not(:last-child){display:none}}
+
+/* ===== Hero ===== */
+.hero{position:relative;color:#fff;background:var(--navy);overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=2000&q=80") center/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,18,32,.9) 30%,rgba(8,18,32,.6) 62%,rgba(11,26,43,.3))}
+.hero.wrap{position:relative;z-index:2;padding-top:84px;padding-bottom:84px}
+.hero.badge{display:inline-block;border:1px solid var(--gold2);color:var(--gold2);border-radius:999px;padding:3px 16px;font-size:13px;letter-spacing:.16em;margin-bottom:22px;background:rgba(11,26,43,.35)}
+.hero h1{font-size:42px;line-height:1.5;font-weight:800}
+.hero h1.grad{background:linear-gradient(92deg,var(--gold2),#fff2cf 55%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{margin-top:18px;font-size:17px;color:#dfe8f1;max-width:640px}
+.hero-points{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+.hero-points li{list-style:none;background:rgba(255,255,255,.1);border:1px solid rgba(228,196,138,.55);border-radius:12px;padding:10px 18px;font-size:15px;font-weight:700}
+.hero-points li span{color:var(--gold2)}
+@media (max-width:720px){.hero h1{font-size:31px}}
+
+/* ===== Sections ===== */
+section{padding:78px 0}
+.sec-head{text-align:center;margin-bottom:44px}
+.sec-head.en{color:var(--gold);letter-spacing:.3em;font-size:12px;font-weight:700}
+.sec-head h2{font-size:30px;margin-top:6px;color:var(--navy)}
+.sec-head p{color:var(--muted);margin-top:10px}
+.alt{background:#fff}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media (max-width:860px){.cards{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.alt.card{background:var(--bg)}
+.card img{height:180px;width:100%;object-fit:cover}
+.card.body{padding:24px}
+.card h3{font-size:19px;color:var(--navy);margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+
+.reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media (max-width:860px){.reasons{grid-template-columns:1fr}}
+.reason{border:1px solid #e3ddcf;border-top:4px solid var(--gold);border-radius:12px;padding:26px;background:#fff}
+.reason.num{font-size:30px;font-weight:800;color:var(--gold);line-height:1}
+.reason h3{margin:12px 0 8px;font-size:18px;color:var(--navy)}
+.reason p{color:var(--muted);font-size:15px}
+
+table.info{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+table.info th,table.info td{padding:16px 20px;text-align:left;border-bottom:1px solid #eee7d8;font-size:16px;vertical-align:top}
+table.info th{background:var(--navy);color:#fff;width:180px;font-weight:700}
+table.info tr:last-child th,table.info tr:last-child td{border-bottom:none}
+@media (max-width:640px){table.info th{width:110px}}
+.sample{color:#8c2f26;font-size:13px;font-weight:700}
+
+.cta{background:var(--navy);color:#fff;text-align:center}
+.cta h2{font-size:28px;margin-bottom:12px}
+.cta p{color:#cfdce8}
+.cta.tel{display:inline-block;margin-top:24px;background:linear-gradient(120deg,var(--gold),#d3a860);color:#fff;text-decoration:none;font-size:24px;font-weight:800;padding:16px 44px;border-radius:999px;letter-spacing:.06em}
+footer{background:#071120;color:#8fa3b5;text-align:center;padding:28px 18px;font-size:13px;line-height:1.9}
+</style>
+</head>
+<body>
+
+<div class="demo-banner">
+これはデモ（サンプル）ページです。本番公開はしていません
+<small>制作イメージをご覧いただくための試作ページです。店舗情報の一部には「（サンプル）」表記を含みます。写真はイメージです。</small>
+</div>
+
+<nav>
+<div class="wrap">
+<div class="logo">たくみ（匠）<span>接骨院</span></div>
+<ul>
+<li><a href="#nayami">対応するお悩み</a></li>
+<li><a href="#reason">選ばれる理由</a></li>
+<li><a href="#access">診療時間・アクセス</a></li>
+<li><a class="nav-tel" href="tel:0486545800">048-654-5800</a></li>
+</ul>
+</div>
+</nav>
+
+<header class="hero">
+<div class="hero-bg"></div>
+<div class="wrap">
+<span class="badge">東大宮駅 西口 徒歩3分</span>
+<h1>仕事帰りでも通える、<br><span class="grad">平日 夜21時まで</span>の接骨院</h1>
+<p class="sub">肩・腰・首・膝の痛みから、スポーツのケガ、交通事故の治療まで。東大宮駅西口から徒歩3分、地域に寄り添う個人接骨院です。</p>
+<ul class="hero-points">
+<li>駅から <span>徒歩3分</span></li>
+<li>平日 <span>夜21時まで</span>診療</li>
+<li><span>交通事故治療</span>にも対応</li>
+</ul>
+</div>
+</header>
+
+<section id="nayami">
+<div class="wrap">
+<div class="sec-head">
+<div class="en">MENU</div>
+<h2>対応するお悩み</h2>
+<p>日々の痛みや不調、急なケガまでご相談ください</p>
+</div>
+<div class="cards">
+<article class="card">
+<img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=1200&q=80" alt="施術のイメージ">
+<div class="body">
+<h3>肩・腰・首・膝の痛み</h3>
+<p>デスクワークや家事で積み重なった肩こり・腰痛など、慢性的な痛みや身体の不調に対応します。</p>
+</div>
+</article>
+<article class="card">
+<img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1200&q=80" alt="運動のイメージ">
+<div class="body">
+<h3>スポーツのケガ</h3>
+<p>部活動やスポーツ中の急なケガ・負傷の施術に対応します。お早めの受診が回復への近道です。</p>
+</div>
+</article>
+<article class="card">
+<img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=80" alt="診療のイメージ">
+<div class="body">
+<h3>交通事故の治療</h3>
+<p>交通事故によるむちうちなどの治療も扱っています。手続き面も含め、まずはお電話でご相談ください。</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<section id="reason" class="alt">
+<div class="wrap">
+<div class="sec-head">
+<div class="en">REASON</div>
+<h2>選ばれる理由</h2>
+</div>
+<div class="reasons">
+<div class="reason">
+<div class="num">01</div>
+<h3>平日は夜21時まで</h3>
+<p>お仕事帰りでも立ち寄れる診療時間。忙しい平日でも、痛みを我慢せず通えます。</p>
+</div>
+<div class="reason">
+<div class="num">02</div>
+<h3>駅から徒歩3分の近さ</h3>
+<p>東大宮駅西口から徒歩3分。通院の負担が少なく、継続して通いやすい立地です。</p>
+</div>
+<div class="reason">
+<div class="num">03</div>
+<h3>地域に寄り添う個人院</h3>
+<p>一人ひとりの症状に合わせた施術を行う、地域密着の個人接骨院です。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="access">
+<div class="wrap">
+<div class="sec-head">
+<div class="en">ACCESS</div>
+<h2>診療時間・アクセス</h2>
+</div>
+<table class="info">
+<tr><th>院名</th><td>たくみ（匠）接骨院</td></tr>
+<tr><th>住所</th><td>埼玉県さいたま市見沼区東大宮4-26-12（東大宮駅西口 徒歩3分）</td></tr>
+<tr><th>電話</th><td>048-654-5800</td></tr>
+<tr><th>診療時間</th><td>平日：夜21時まで診療<br><span class="sample">※開始時間・土曜/日曜・祝日の診療時間は（サンプル）のため、本番では正確な時間に差し替えます</span></td></tr>
+<tr><th>予約</th><td>お電話にてお問い合わせください</td></tr>
+</table>
+</div>
+</section>
+
+<section class="cta">
+<div class="wrap">
+<h2>痛みを我慢する前に、ご相談ください</h2>
+<p>受付はお電話で承っています</p>
+<a class="tel" href="tel:0486545800">048-654-5800</a>
+</div>
+</section>
+
+<footer>
+たくみ（匠）接骨院（デモページ）<br>
+このページは制作デモです。実在の店舗の公式ページではありません。
+</footer>
+
+</body>
+</html>
