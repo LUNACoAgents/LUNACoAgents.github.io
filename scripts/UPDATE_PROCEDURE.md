@@ -36,7 +36,7 @@
 | 米10年債利回り | `tnx` | https://finance.matsui.co.jp/bonds/index（または Yahoo の ^TNX）。% |
 | ドル円 | `usdjpy` | https://finance.matsui.co.jp/fx/index（米国の取引日の終値に近い値） |
 | Fear & Greed | `fg` | https://stock-marketdata.com/cnn-fear-and-greed-index | 
-| S&P500・NASDAQ100 の実績/予想PER（週1回） | `spx_per_t` `spx_per_f` `ndx_per_t` `ndx_per_f` | https://stock-marketdata.com/per-nasdaq.html（ページの日付の行に入れる。毎日は入れない） |
+| S&P500・NASDAQ100 の実績/予想PER | `spx_per_t` `spx_per_f` `ndx_per_t` `ndx_per_f` | https://stock-marketdata.com/per-nasdaq.html。**毎回ページを見て、まだ入っていない日付の公表値があれば、その日付の行に入れる**（週1回ほど）。公表値の無い日は、`us` で指数を書き込むと道具が「直近の公表値の1株利益 × 今日の終値」で推計して入れる（`per_est: 1`、ページに「推計」と出る）。自分で推計値を計算して渡さない |
 
 - **債券市場だけ休みの日**（SIFMAの休場日。コロンブスデー・ベテランズデーなど）は `tnx` を入れない。ページがこの日を自動で「休場」と表示する。新しい年の休場日は `market.html` の `BOND_HOLIDAYS` に足す
 

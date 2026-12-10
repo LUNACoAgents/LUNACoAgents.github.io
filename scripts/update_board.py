@@ -11,6 +11,10 @@
   python3 scripts/update_board.py matsui '{"date":"2026-11-12","buy_pl":-14.328,"sell_pl":-16.859}'
   python3 scripts/update_board.py check   # 最新行のまとめを表示するだけ（書き込まない）
 
+米国のPER（spx_per_t / spx_per_f / ndx_per_t / ndx_per_f）は公表が週1回ほど。
+公表値の無い日は、`us` で書き込むたびにこの道具が「直近の公表値の1株利益 × 今日の終値」で
+推計して入れ、`per_est: 1` を付ける。公表値を書き込んだ日は `per_est` が外れ、それより後の推計も作り直す。
+
 値に null を渡すと、その項目は消える（取れなかった・休場で値がない場合）。
 """
 import datetime as dt
@@ -26,7 +30,7 @@ PAGE = ROOT / 'market.html'
 # 生の値として受け付ける項目
 JP_RAW = {'nk', 'tp', 'gr', 'adr25', 'short', 'nvi', 'nk_per_f', 'nk_per_t', 'nk_pbr', 'nk_eps', 'nk_bps', 'nk_dy',
           'arb_buy', 'pr_per_t', 'pr_per_f', 'pr_pbr', 'gm_per_t', 'gm_per_f', 'gm_pbr', 'val_est', 'val_off'}
-US_RAW = {'spx', 'ixic', 'ndx', 'dji', 'vix', 'fg', 'tnx', 'usdjpy', 'spx_per_t', 'spx_per_f', 'ndx_per_t', 'ndx_per_f'}
+US_RAW = {'spx', 'ixic', 'ndx', 'dji', 'vix', 'fg', 'tnx', 'usdjpy', 'spx_per_t', 'spx_per_f', 'ndx_per_t', 'ndx_per_f', 'per_est'}
 JP_IDX, JP_MA = ['nk', 'tp', 'gr'], [25, 75, 200]
 US_IDX, US_MA = ['spx', 'ixic', 'ndx', 'dji'], [50, 200]
 
@@ -83,7 +87,7 @@ def num(k, v):
         v = float(v)
     except ValueError:
         sys.exit(f'エラー: {k} の値「{v}」が数字ではありません')
-    return int(v) if k in ('val_est', 'val_off', 'arb_buy', 'fg') else v
+    return int(v) if k in ('val_est', 'val_off', 'arb_buy', 'fg', 'per_est') else v
 
 
 def check_date(s):
@@ -142,6 +146,35 @@ def add_daily(d, key, raw_keys, idx, mas, vals):
     return rows[[r['date'] for r in rows].index(date)]
 
 
+US_PER = {'spx_per_t': 'spx', 'spx_per_f': 'spx', 'ndx_per_t': 'ndx', 'ndx_per_f': 'ndx'}
+
+
+def fill_us_per(d, date, official):
+    """米国のPERを毎日そろえる。official=True のときはその日の値が公表値（per_est を外す）。
+    公表値の無い日は、直近の公表値の日の「指数 ÷ PER」（＝1株利益）で今日の指数を割って推計する。
+    推計するのは、今書き込んだ日と、すでに推計（per_est=1）になっている日だけ（昔の空欄は埋めない）。"""
+    rows = d['us_daily']
+    if official:
+        row = next(r for r in rows if r['date'] == date)
+        if all(row.get(k) is not None for k in US_PER):
+            row.pop('per_est', None)
+    for row in rows:
+        if row['date'] != date and row.get('per_est') != 1:
+            continue
+        if row['date'] == date and official:
+            continue
+        if row.get('per_est') != 1 and any(row.get(k) is not None for k in US_PER):
+            continue  # 公表値が入っている日はさわらない
+        base = [r for r in rows if r['date'] < row['date'] and r.get('per_est') != 1
+                and all(r.get(k) is not None for k in US_PER) and r.get('spx') and r.get('ndx')]
+        if not base or not row.get('spx') or not row.get('ndx'):
+            continue
+        b = base[-1]
+        for k, idx in US_PER.items():
+            row[k] = round(row[idx] / (b[idx] / b[k]), 2)
+        row['per_est'] = 1
+
+
 def add_margin(d, vals):
     week = check_date(vals.get('week'))
     buy, sell, pl = num('buy', vals.get('buy')), num('sell', vals.get('sell')), num('pl', vals.get('pl'))
@@ -182,7 +215,11 @@ def main():
     if cmd == 'jp':
         row = add_daily(d, 'jp_daily', JP_RAW, JP_IDX, JP_MA, vals)
     elif cmd == 'us':
+        official = any(k in vals for k in US_PER)
+        date = vals.get('date')
         row = add_daily(d, 'us_daily', US_RAW, US_IDX, US_MA, vals)
+        fill_us_per(d, date, official)
+        row = next(r for r in d['us_daily'] if r['date'] == date)
     elif cmd == 'margin':
         row = add_margin(d, vals)
     elif cmd == 'matsui':
