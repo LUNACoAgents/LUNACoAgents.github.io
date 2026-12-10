@@ -829,7 +829,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
       <div class="mb-grid">
         <article class="mb-card">
           <h2>PER</h2>
-          <p class="mb-note">予想は今後12か月の利益予想ベース。週1回の更新</p>
+          <p class="mb-note">予想は今後12か月の利益予想ベース。公表は週1回ほどなので、公表の無い日は直近の公表値の1株利益と毎日の終値から計算した推計値（推計）</p>
           <div class="mb-tablewrap">
             <table class="mb-table">
               <thead><tr><th scope="col">指数</th><th scope="col">実績PER</th><th scope="col">予想PER</th></tr></thead>
@@ -1012,6 +1012,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
     }
   };
   F.VAL = ['nk_per_t', 'nk_per_f', 'nk_pbr', 'pr_per_t', 'pr_per_f', 'pr_pbr', 'gm_per_t', 'gm_per_f', 'gm_pbr'];
+  F.USVAL = ['spx_per_t', 'spx_per_f', 'ndx_per_t', 'ndx_per_f'];
   F.row = (src, i) => { const d = dash.data(src); return d.status === 'ok' && d.data.length ? d.data[i || 0] : null; };
   // 判定（しきい値はレイの物差し）
   F.judge = {
@@ -1038,7 +1039,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
   // X の文字数（日本語は2、英数字は1で数える／上限280）
   F.xlen = s => { let n = 0; for (const ch of s) { const c = ch.codePointAt(0); n += (c <= 4351 || (c >= 8192 && c <= 8205) || (c >= 8208 && c <= 8223) || (c >= 8242 && c <= 8247)) ? 1 : 2; } return n; };
   const sp = v => ((v > 0 ? '+' : '') + c2(v) + '%').replace('−', '-');
-  const st = (r, k) => r && r.stale && r.stale[k] ? '(' + F.fmt(r.stale[k], 'date') + ')' : '';
+  const st = (r, k) => r && r.stale && r.stale[k] ? '(' + F.fmt(r.stale[k], 'date') + ')' : (r && r.per_est === 1 && F.USVAL.includes(k) ? '(推計)' : '');
   F.post = (mkt) => {
     let lines;
     if (mkt === 'sig') {
@@ -1160,7 +1161,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
     el.classList.remove('mb-miss');
     if (r && v == null && f !== 'date') { el.textContent = '未発表'; el.classList.add('mb-miss'); return; }
     el.textContent = r ? F.fmt(v, el.dataset.fmt) : '—';
-    const tag = r && r.stale && r.stale[f] ? '（' + F.fmt(r.stale[f], 'date') + '時点）' : (r && r.val_est === 1 && F.VAL.includes(f) ? '（推計）' : '');
+    const tag = r && r.stale && r.stale[f] ? '（' + F.fmt(r.stale[f], 'date') + '時点）' : (r && ((r.val_est === 1 && F.VAL.includes(f)) || (r.per_est === 1 && F.USVAL.includes(f))) ? '（推計）' : '');
     if (tag && v != null) { const s = document.createElement('small'); s.className = 'mb-asof'; s.textContent = tag; el.appendChild(s); }
     if (el.dataset.sign) { el.classList.toggle('up', v > 0); el.classList.toggle('dn', v < 0); }
   });
@@ -1206,6 +1207,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
     }
     if (mkt === 'jp' && r.val_est === 1 && r.nk_per_f != null) items.push('PER・PBR：正式値がまだ出ていないので、今日の終値と前日の1株利益・純資産で計算した推計値');
     if (mkt === 'jp') { const m = F.row('margin_latest'); if (m) items.push('信用残・信用評価損益率：週1回（火曜）の発表なので ' + F.fmt(m.week, 'date') + ' 申込分'); }
+    if (mkt === 'us' && r.per_est === 1 && r.spx_per_f != null) items.push('S&P500・NASDAQ100のPER：公表は週1回ほどなので、直近の公表値の1株利益と今日の終値で計算した推計値');
     if (mkt === 'us') items.push('米国の数字は ' + F.fmt(r.date, 'date') + '（現地）の終値。日本時間の朝6時ごろに確定します');
     if (!items.length) return;
     const head = document.createElement('b'); head.textContent = '今日の値ではないもの・注意';
