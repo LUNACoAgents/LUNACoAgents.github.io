@@ -308,19 +308,44 @@ h2::after{content:"";flex:1;height:2px;min-width:30px;background:repeating-linea
   .navbar ul a{padding:4px 9px}
 }
 
-/* キラキラ星と音楽ボタン */
+/* キラキラ星と音楽ボタン：三日月のレコード＋うさぎチャーム */
 #stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
 .music{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;
-  display:inline-flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border:0;border-radius:999px;cursor:pointer;
-  font:700 14px/1.2 var(--display);background:var(--band);color:var(--bandink);box-shadow:0 10px 22px -10px var(--shadow)}
-.music .disc{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--band);font-size:16px}
-.music small{display:block;font-weight:500;font-size:11px;opacity:.75}
+  display:inline-flex;align-items:center;gap:9px;padding:8px 18px 8px 9px;border:1.5px solid rgba(232,192,110,.55);border-radius:999px;cursor:pointer;
+  font:700 14px/1.2 var(--display);color:#fff4f6;
+  background:linear-gradient(135deg,#3a2f6e,#263063 55%,#202657);
+  box-shadow:0 12px 26px -10px rgba(32,38,87,.65),inset 0 1px 0 rgba(255,244,246,.25);
+  transition:transform .2s,box-shadow .2s}
+.music:hover{transform:translateY(-2px)}
+.music:active{transform:translateY(0) scale(.98)}
+.music .discwrap{position:relative;flex:none;width:38px;height:38px}
+.music .disc{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;
+  background:
+    radial-gradient(circle at 50% 50%,#ffe7c9 0 16%,transparent 17%),
+    repeating-radial-gradient(circle at 50% 50%,#2c275a 0 2px,#3a2f6e 2px 4px);
+  border:1.5px solid rgba(232,192,110,.8);
+  box-shadow:0 0 0 2px rgba(38,48,99,.9),0 4px 10px -3px rgba(0,0,0,.5)}
+.music .disc svg{width:20px;height:20px;color:#e8c06e;filter:drop-shadow(0 0 3px rgba(232,192,110,.8))}
+.music .disc .st{position:absolute;color:#ffe7c9;font-size:7px;line-height:1}
+.music .disc .st.a{top:3px;right:6px}.music .disc .st.b{bottom:4px;left:5px;font-size:6px}
+.music .charm{position:absolute;top:-9px;right:-7px;width:19px;height:19px;color:#fff4f6;transform-origin:50% 0;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.music .spark{position:absolute;color:#e8c06e;font-size:11px;line-height:1;opacity:0;pointer-events:none}
+.music .spark.s1{top:-4px;left:34px}.music .spark.s2{bottom:-3px;left:16px;font-size:9px}.music .spark.s3{top:2px;right:8px;font-size:8px}
+.music small{display:block;font-weight:500;font-size:11px;opacity:.8}
 @media (max-width:600px){
-  .music{right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));gap:5px;padding:5px 8px 5px 5px;font-size:11px;min-height:44px}
-  .music .disc{width:32px;height:32px}
+  .music{right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));gap:6px;padding:5px 13px 5px 6px;font-size:11px;min-height:46px}
+  .music .discwrap{width:34px;height:34px}
+  .music .charm{width:16px;height:16px;top:-8px;right:-6px}
 }
-.music[aria-pressed="true"] .disc{animation:spin 4s linear infinite}
-@media (prefers-reduced-motion:reduce){.music[aria-pressed="true"] .disc{animation:none}}
+.music[aria-pressed="true"]{box-shadow:0 12px 30px -8px rgba(232,192,110,.55),inset 0 1px 0 rgba(255,244,246,.3)}
+.music[aria-pressed="true"] .disc{animation:spin 5s linear infinite}
+.music[aria-pressed="true"] .charm{animation:sway 1.6s ease-in-out infinite}
+.music[aria-pressed="true"] .spark{animation:twinkle 1.8s ease-in-out infinite}
+.music[aria-pressed="true"] .spark.s2{animation-delay:.6s}
+.music[aria-pressed="true"] .spark.s3{animation-delay:1.1s}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.5) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(25deg)}}
+@media (prefers-reduced-motion:reduce){.music[aria-pressed="true"] .disc,.music[aria-pressed="true"] .charm,.music[aria-pressed="true"] .spark{animation:none}.music[aria-pressed="true"] .spark{opacity:.9}}
 .seasonpick{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;margin-left:6px}
 .seasonpick button{font:inherit;font-size:12px;border:1px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:1px 9px;cursor:pointer;opacity:.8}
 .seasonpick button[aria-pressed="true"]{background:var(--gold);color:var(--band);border-color:var(--gold);opacity:1}
@@ -742,7 +767,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 </div>
 
 <canvas id="stars" aria-hidden="true"></canvas>
-<button class="music" id="music" type="button" aria-pressed="false" aria-label="BGM「春が来ても」を流す"><span class="disc" aria-hidden="true">♪</span><span class="txt" aria-hidden="true">BGM<small id="musicLabel">春が来ても</small></span></button>
+<button class="music" id="music" type="button" aria-pressed="false" aria-label="BGM「春が来ても」を流す"><span class="discwrap" aria-hidden="true"><span class="disc"><svg><use href="#moon"/></svg><i class="st a">✦</i><i class="st b">✦</i></span><svg class="charm"><use href="#usa"/></svg></span><span class="txt" aria-hidden="true">BGM<small id="musicLabel">春が来ても</small></span><i class="spark s1" aria-hidden="true">✦</i><i class="spark s2" aria-hidden="true">✦</i><i class="spark s3" aria-hidden="true">✦</i></button>
 
 <script>
 (function(){
