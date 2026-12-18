@@ -742,7 +742,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 </div>
 
 <canvas id="stars" aria-hidden="true"></canvas>
-<button class="music" id="music" type="button" aria-pressed="false" aria-label="BGM「ほしのノート」を流す"><span class="disc" aria-hidden="true">♪</span><span class="txt" aria-hidden="true">BGM<small id="musicLabel">ほしのノート</small></span></button>
+<button class="music" id="music" type="button" aria-pressed="false" aria-label="BGM「春が来ても」を流す"><span class="disc" aria-hidden="true">♪</span><span class="txt" aria-hidden="true">BGM<small id="musicLabel">春が来ても</small></span></button>
 
 <script>
 (function(){
@@ -775,10 +775,10 @@ img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 
   /* ── 音楽：ボタンを押したら audio/bgm.mp3 を流す（今はレイが作った仮BGM。公開時はこのファイルをオリジナル曲に差し替えるだけ） ── */
   var btn=document.getElementById('music'),label=document.getElementById('musicLabel');
-  var bgm=new Audio('audio/bgm.mp3?v=3');bgm.loop=true;bgm.preload='none';bgm.volume=.6;var playing=false;
-  function start(){var p=bgm.play();playing=true;extra=true;btn.setAttribute('aria-pressed','true');btn.classList.remove('err');label.textContent='ほしのノート';
+  var bgm=new Audio('audio/bgm.mp3?v=4');bgm.loop=true;bgm.preload='none';bgm.volume=.6;var playing=false;
+  function start(){var p=bgm.play();playing=true;extra=true;btn.setAttribute('aria-pressed','true');btn.classList.remove('err');label.textContent='春が来ても';
     if(p&&p.catch)p.catch(function(){stop();btn.classList.add('err');label.textContent='この画面では鳴らせません'})}
-  function stop(){bgm.pause();playing=false;extra=false;btn.setAttribute('aria-pressed','false');label.textContent='ほしのノート'}
+  function stop(){bgm.pause();playing=false;extra=false;btn.setAttribute('aria-pressed','false');label.textContent='春が来ても'}
   btn.addEventListener('click',function(){playing?stop():start()});
 })();
 
