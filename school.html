@@ -66,11 +66,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 <section id="students" class="students section"><p class="eyebrow">FOR STUDENTS</p><h2>在校生の方へ</h2>
 <div class="students-box"><p>在校生向けのページです。お知らせされた合言葉を入れてください。</p>
 <form id="pass"><label for="pw" class="sr" style="position:absolute;left:-9999px">合言葉</label><input id="pw" autocomplete="off" placeholder="合言葉をひらがなで"><button type="submit">ひらく</button></form><p class="msg" id="passmsg" aria-live="polite"></p></div>
-<div class="secret" id="secret" hidden>
-<article><span class="eyebrow">CAFETERIA</span><h3>今週の学食メニュー</h3><ul><li>月　三日月オムライス</li><li>火　桜えびの和風パスタ</li><li>水　星屑ハンバーグ定食</li><li>木　満月カレー（半熟たまご付き）</li><li>金　ルナ特製パンケーキ　※数量限定</li></ul></article>
-<article><span class="eyebrow">STUDENT HANDBOOK</span><h3>生徒手帳より</h3><p>第7条　図書室ではお静かに。<br>第12条　中庭の桜の下でのお昼ごはんは、ゴミを持ち帰ること。<br>第15条　展望テラスは日没までに退出すること。</p><p style="margin-top:8px;color:#7e8890">（ページのすみに、だれかの小さなうさぎのらくがきがあります）</p></article>
-<article><span class="eyebrow">FROM TEACHER</span><h3>神崎先生からのお便り</h3><p>投資部の部室は、放課後なら誰でも見学できます。お茶とお菓子を用意して待っていますね。</p><p style="margin-top:8px;color:#7e8890">― 投資部顧問　神崎 星莉奈</p></article>
-</div></section>
+<div class="secret" id="secret" hidden></div></section>
 <section id="admissions" class="admissions section"><div><p class="eyebrow">ADMISSIONS</p><h2>あなたの一歩を、<br>LUNAで。</h2><p>まずは、学園の空気に触れてみませんか。<br>学びやキャンパスについて、詳しくご紹介します。</p></div><div class="admission-cards"><details><summary><small>OPEN CAMPUS</small><span>オープンキャンパス</span><b>＋</b></summary><div class="admission-detail"><p>探究授業の体験、校舎見学、生徒による学園紹介を予定しています。</p><p>対象：小学生・中学生と保護者<br>開催日・参加方法：決まり次第ご案内します。</p></div></details><details><summary><small>SCHOOL GUIDE</small><span>入学・学園案内</span><b>＋</b></summary><div class="admission-detail"><p>中高一貫の6年間を通じ、基礎学力と探究の力を育てます。入学に関する日程・選考方法・学費は、募集要項でご案内する予定です。</p></div></details></div></section>
 </main><footer><a class="brand" href="#home"><span class="brand-moon" aria-hidden="true">☾</span><span class="brand-text">LUNA<span>学園</span><small>LUNA ACADEMY</small></span></a><nav aria-label="フッターナビゲーション"><a href="#about">学園について</a><a href="#learning">学びの特色</a><a href="#life">スクールライフ</a><a href="#admissions">入学案内</a></nav><div class="footer-bottom"><span>自分らしい未来を、ここから。</span><small>© 2026 LUNA ACADEMY</small></div><p class="fiction">LUNA学園は、マンガ「LUNA学園 投資部」に登場する架空の学校です。実在の学校・団体とは関係ありません。画像・文章の無断転載、AIの学習への利用はご遠慮ください。</p></footer><script>const menu=document.querySelector('.menu-button'), mobile=document.querySelector('.mobile-nav');
 menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!open));menu.setAttribute('aria-label',open?'メニューを開く':'メニューを閉じる');mobile.hidden=open;});
@@ -81,13 +77,23 @@ const tabs=[...document.querySelectorAll('[data-life]')],panel=document.querySel
 function choose(tab){tabs.forEach(t=>{t.setAttribute('aria-selected',String(t===tab));t.tabIndex=t===tab?0:-1;});panel.setAttribute('aria-labelledby',tab.id);panel.innerHTML='<div class="timeline">'+lifeContent[tab.dataset.life].map(x=>'<div><span>'+x[0]+'</span><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div>').join('')+'</div>';}
 tabs.forEach((t,i)=>{t.addEventListener('click',()=>choose(t));t.addEventListener('keydown',e=>{let n;if(e.key==='ArrowRight')n=(i+1)%tabs.length;if(e.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;if(e.key==='Home')n=0;if(e.key==='End')n=tabs.length-1;if(n!==undefined){e.preventDefault();choose(tabs[n]);tabs[n].focus();}});});
 </script><script>
-/* お試し版の合言葉：つきあかり（公開時は回ごとに変える） */
-(function(){var f=document.getElementById('pass'),i=document.getElementById('pw'),m=document.getElementById('passmsg'),sec=document.getElementById('secret');
-var KEY='つきあかり';
-function norm(v){return v.trim().replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60)})}
-function open(){sec.hidden=false;f.hidden=true;m.textContent='ようこそ、在校生のみなさん。'}
-try{if(localStorage.getItem('luna-student')==='1')open()}catch(e){}
-f.addEventListener('submit',function(e){e.preventDefault();if(norm(i.value)===KEY){open();try{localStorage.setItem('luna-student','1')}catch(e){}}else{m.textContent='合言葉がちがうみたいです。もう一度ためしてね。'}})})();
+/* 在校生ページの中身は、ここには書かない。合言葉が合ったときだけ、鍵のサーバー（Cloudflare）が中身を返す。
+   合言葉そのものも、このファイルやリポジトリには書かない。端末には「通行証」だけを覚える。 */
+(function(){var API='https://students.lunaaiagents.com/api/open',TK='luna-student-token',
+f=document.getElementById('pass'),i=document.getElementById('pw'),m=document.getElementById('passmsg'),sec=document.getElementById('secret'),b=f.querySelector('button');
+function show(html){sec.innerHTML=html;sec.hidden=false;f.hidden=true;m.textContent='ようこそ、在校生のみなさん。'}
+function ask(body){return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(d){d.status=r.status;return d},function(){return {status:r.status}})})}
+try{localStorage.removeItem('luna-student')}catch(e){}
+var t=null;try{t=localStorage.getItem(TK)}catch(e){}
+if(t){ask({token:t}).then(function(d){if(d.status===200&&d.html){show(d.html)}else if(d.status===401){try{localStorage.removeItem(TK)}catch(e){}}}).catch(function(){})}
+f.addEventListener('submit',function(e){e.preventDefault();var v=i.value.trim();if(!v){m.textContent='合言葉を入れてね。';return}
+b.disabled=true;m.textContent='たしかめています…';
+ask({password:v}).then(function(d){b.disabled=false;
+if(d.status===200&&d.html){i.value='';try{localStorage.setItem(TK,d.token)}catch(e){}show(d.html)}
+else if(d.status===429){m.textContent='何回もまちがえたので、15分たってからもう一度ためしてね。'}
+else if(d.status===503){m.textContent='在校生ページは、ただいま準備中です。'}
+else{m.textContent='合言葉がちがうみたいです。もう一度ためしてね。'}
+}).catch(function(){b.disabled=false;m.textContent='うまくつながりませんでした。少したってからもう一度ためしてね。'})})})();
 </script><div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="写真を大きく表示"><button type="button" id="lbclose" aria-label="閉じる">×</button><img id="lbimg" alt=""><p id="lbcap"></p></div>
 <script>
 (function(){var lb=document.getElementById('lightbox'),im=document.getElementById('lbimg'),cap=document.getElementById('lbcap'),cl=document.getElementById('lbclose'),last=null;

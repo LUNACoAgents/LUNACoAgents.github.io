@@ -1,6 +1,6 @@
 /* LUNA学園 投資部：アプリとして入れるための小さな仕組み。
    ページを開くときは毎回ネットから最新を取り、つながらないときだけ前に見たページを出す。画像やデータには手を出さない。 */
-const CACHE = 'luna-gakuen-v1';
+const CACHE = 'luna-gakuen-v2';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.add('/'))); });
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
