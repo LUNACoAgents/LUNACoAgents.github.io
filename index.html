@@ -770,7 +770,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 </div>
 
 <canvas id="stars" aria-hidden="true"></canvas>
-<button class="music" id="music" type="button" aria-pressed="false" aria-label="BGM「春が来ても」を流す"><span class="discwrap" aria-hidden="true"><span class="disc"><svg><use href="#moon"/></svg><i class="st a">✦</i><i class="st b">✦</i></span><svg class="charm"><use href="#usa"/></svg></span><span class="txt" aria-hidden="true">BGM<small id="musicLabel">春が来ても</small></span><i class="spark s1" aria-hidden="true">✦</i><i class="spark s2" aria-hidden="true">✦</i><i class="spark s3" aria-hidden="true">✦</i></button>
+<button class="music" id="music" type="button" aria-pressed="false" aria-label="BGM「春が来ても」の試聴版を流す"><span class="discwrap" aria-hidden="true"><span class="disc"><svg><use href="#moon"/></svg><i class="st a">✦</i><i class="st b">✦</i></span><svg class="charm"><use href="#usa"/></svg></span><span class="txt" aria-hidden="true">BGM<small id="musicLabel">春が来ても（試聴）</small></span><i class="spark s1" aria-hidden="true">✦</i><i class="spark s2" aria-hidden="true">✦</i><i class="spark s3" aria-hidden="true">✦</i></button>
 
 <script>
 (function(){
@@ -803,7 +803,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 
   /* ── 音楽：ボタンを押したら audio/bgm.mp3 を流す（今はレイが作った仮BGM。公開時はこのファイルをオリジナル曲に差し替えるだけ） ── */
   var btn=document.getElementById('music'),label=document.getElementById('musicLabel');
-  var bgm=new Audio('audio/bgm.mp3?v=4');bgm.loop=true;bgm.preload='none';bgm.volume=.6;var playing=false;
+  var bgm=new Audio('audio/bgm.mp3?v=5');bgm.loop=true;bgm.preload='none';bgm.volume=.6;var playing=false;
   function start(){var p=bgm.play();playing=true;extra=true;btn.setAttribute('aria-pressed','true');btn.classList.remove('err');label.textContent='春が来ても';
     if(p&&p.catch)p.catch(function(){stop();btn.classList.add('err');label.textContent='この画面では鳴らせません'})}
   function stop(){bgm.pause();playing=false;extra=false;btn.setAttribute('aria-pressed','false');label.textContent='春が来ても'}
