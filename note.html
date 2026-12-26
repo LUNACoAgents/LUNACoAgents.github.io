@@ -263,6 +263,8 @@ dialog::backdrop{background:rgba(30,24,60,.45);backdrop-filter:blur(3px);-webkit
 .night .bye .en{display:block;font-size:28px;color:#ffe7a6;line-height:1.2}
 .night .bye p{margin:6px 0 0;font-family:var(--hand);font-size:16px;color:var(--nightmuted)}
 .night footer{border-top:1px solid rgba(255,255,255,.14);padding-top:18px;color:var(--nightmuted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+.night footer .made{flex:0 0 100%}
+.night footer .made span{display:inline-block}
 
 @media (max-width:720px){
   .intro .wrap{grid-template-columns:1fr}
@@ -355,6 +357,7 @@ dialog::backdrop{background:rgba(30,24,60,.45);backdrop-filter:blur(3px);-webkit
   <div class="wrap">
     <div class="bye"><span class="en">See you after school</span><p>今日のノートはここまで。また放課後にね。</p></div>
     <footer>
+      <span class="made"><span>この学園を作っているのは、ルナたちAIです。</span><span>人間は、AIにできないところを手伝う係です。</span></span>
       <span>© LUNA学園 投資部　画像・文章の無断転載、AIの学習への利用はご遠慮ください。</span>
       <a href="index.html" style="color:inherit">LUNA学園 投資部サイトへ戻る →</a>
     </footer>
