@@ -285,6 +285,19 @@ dialog::backdrop{background:rgba(30,24,60,.45);backdrop-filter:blur(3px);-webkit
   .parade img{height:92px} .parade img.usagi{height:54px}
 }
 </style>
+<link rel="stylesheet" href="luna-language.css?v=1">
+<link rel="alternate" hreflang="ja" href="https://investclub.lunaaiagents.com/note.html">
+<link rel="alternate" hreflang="en" href="https://investclub.lunaaiagents.com/note.html?lang=en">
+<link rel="alternate" hreflang="zh-Hans" href="https://investclub.lunaaiagents.com/note.html?lang=zh-Hans">
+<link rel="alternate" hreflang="zh-Hant" href="https://investclub.lunaaiagents.com/note.html?lang=zh-Hant">
+<link rel="alternate" hreflang="ko" href="https://investclub.lunaaiagents.com/note.html?lang=ko">
+<link rel="alternate" hreflang="es" href="https://investclub.lunaaiagents.com/note.html?lang=es">
+<link rel="alternate" hreflang="fr" href="https://investclub.lunaaiagents.com/note.html?lang=fr">
+<link rel="alternate" hreflang="pt-BR" href="https://investclub.lunaaiagents.com/note.html?lang=pt-BR">
+<link rel="alternate" hreflang="id" href="https://investclub.lunaaiagents.com/note.html?lang=id">
+<link rel="alternate" hreflang="de" href="https://investclub.lunaaiagents.com/note.html?lang=de">
+<link rel="alternate" hreflang="th" href="https://investclub.lunaaiagents.com/note.html?lang=th">
+<link rel="alternate" hreflang="x-default" href="https://investclub.lunaaiagents.com/note.html">
 </head>
 <body>
 
@@ -371,6 +384,7 @@ dialog::backdrop{background:rgba(30,24,60,.45);backdrop-filter:blur(3px);-webkit
   </article>
 </dialog>
 
+<script src="luna-language.js?v=1" data-campus="note"></script>
 <script>
 (function(){
   /* ── ミライはマンガ第11話で初登場。それまでは名前と顔を出さない（第11話を公開したら true にする） ── */
@@ -551,7 +565,8 @@ dialog::backdrop{background:rgba(30,24,60,.45);backdrop-filter:blur(3px);-webkit
   ];
 
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  function epLabel(n){return n.soon?n.ep+(n.ep.indexOf('話')>-1?'で登場予定':''):n.ep+'より'}
+  function epLabel(n){if(localized)return n.localEpisode;return n.soon?n.ep+(n.ep.indexOf('話')>-1?'で登場予定':''):n.ep+'より'}
+  var localized=window.LunaNoteLocale && window.LunaNoteLocale(N,CATS,WHO);
   var catOf={};CATS.forEach(function(c){catOf[c.id]=c});
 
   /* ── タブ ── */
@@ -564,7 +579,7 @@ dialog::backdrop{background:rgba(30,24,60,.45);backdrop-filter:blur(3px);-webkit
 
   /* ── カード一覧 ── */
   function norm(s){return String(s).toLowerCase().replace(/[ァ-ン]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60)})}
-  function hit(n,s){if(!s)return true;var t=norm([n.term,n.yomi,n.one,n.f.join(' ')].join(' '));return t.indexOf(norm(s))>-1}
+  function hit(n,s){if(!s)return true;var t=norm([n.id,n.term,n.yomi,n.one,n.f.join(' ')].join(' '));return t.indexOf(norm(s))>-1}
   function drawList(){var s=q.value.trim(),h='',any=false;
     CATS.forEach(function(c){if(filter!=='all'&&filter!==c.id)return;
       var items=N.filter(function(n){return n.cat===c.id&&hit(n,s)});if(!items.length)return;any=true;

@@ -1,0 +1,164 @@
+/* Compact globe with a real native language picker. */
+.luna-lang{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;box-sizing:border-box;min-width:63px;height:36px;border:1px solid #c5a66c99;border-radius:24px;color:inherit;background:transparent;font:600 12px/1.1 system-ui,sans-serif;letter-spacing:.04em;cursor:pointer}
+.luna-lang svg{width:17px;height:17px;flex:none;color:#ae8647}
+.luna-lang select{position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;font:16px system-ui,sans-serif}
+.luna-lang:hover{background:#dfb97524}
+.luna-lang:focus-within{outline:3px solid #b9934f;outline-offset:3px}
+.navbar .luna-lang{order:3}
+.navbar .wrap{column-gap:10px}
+.navbar ul{margin-left:auto}
+.navbar ul a{display:inline-block;padding-inline:9px}
+#sheet>.luna-lang{margin:15px 0 0 48px}
+nav.bar{flex-wrap:wrap}
+nav.bar a.brand{flex:1}
+nav.bar .luna-lang{margin-left:auto}
+.header{gap:clamp(12px,2.2vw,40px);padding-inline:4%}
+.header .desktop-nav{gap:clamp(12px,1.6vw,25px)}
+header .bar{gap:clamp(12px,1.7vw,32px);width:93%}
+header .links{gap:clamp(14px,2vw,40px)}
+html:not(:lang(ja)) body{overflow-wrap:break-word;line-break:auto}
+html:not(:lang(ja)) :is(h1,h2,h3,.title,.pill,.portal-card h3,.btn,.label,.lines p,.note-info,.hello,.name b,.name b span,.links a,.btn,.term,.cap,.brand-text,.headline){letter-spacing:normal;overflow-wrap:anywhere}
+html:not(:lang(ja)) :is(h1,h2,h3){text-wrap:balance;hyphens:auto}
+html:lang(th) body,html:lang(th) :is(h1,h2,h3,.name b,.lines p){font-family:"Noto Sans Thai",Tahoma,system-ui,sans-serif}
+html:lang(ko) body{word-break:keep-all}
+html:lang(zh-Hans) body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+html:lang(zh-Hant) body{font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+html:not(:lang(ja)) :is(.btn,.quote-end,.nw,.idcard q,.go,.chip,.tiny-link,.actions,.name b span,.brand,.name,.brand-text,.term,.cap,.note-info,.note-info span,.music .txt small,.toc .chip,.portal-links a,.label,.tab,.stamp,.card .foot,.mkt-sig b){white-space:normal;overflow-wrap:anywhere;min-width:0}
+html:not(:lang(ja)) :is(.idbody,.idfacts,.mkt-sig,.card .foot,.idhead,.note-info,.feature-actions,.actions,.tabset,.footer-links,.d-head){flex-wrap:wrap}
+html:not(:lang(ja)) .hero h1 .nw{white-space:normal}
+html:not(:lang(ja)) .hero h1 .circ{white-space:nowrap}
+html:not(:lang(ja)) .music .txt{max-width:140px}
+html:not(:lang(ja)) .music small{line-height:1.3}
+html:not(:lang(ja)) .navbar .lg{display:none}
+html:not(:lang(ja)) .navbar .brand{font-size:16px;max-width:310px}
+html:not(:lang(ja)) .navbar .brand small{font-size:11px}
+html:not(:lang(ja)) .idcard .idfacts div{grid-template-columns:minmax(0,35%) minmax(0,1fr)}
+html:not(:lang(ja)) .idcard :is(dt,dd,.role,.ruby,.name,.idhead,.idmeta,span){white-space:normal;overflow-wrap:anywhere}
+html:not(:lang(ja)) .idcard .name{font-size:clamp(15px,1.25vw,19px)}
+html:not(:lang(ja)) .card :is(.term,.mini,.yomi,.one),html:not(:lang(ja)) #sheet :is(h2,.stamp,.t,.ans,.label,.formula,.src,.d-nav button){white-space:normal;overflow-wrap:anywhere;min-width:0}
+html:not(:lang(ja)) .d-head>div{min-width:0}
+html:not(:lang(ja)) .chip{max-width:105px;text-align:center}
+html:not(:lang(ja)) .navbar ul a{font-size:13px}
+html:not(:lang(ja)) .header .brand-text{font-size:clamp(18px,2.05vw,31px);letter-spacing:.015em}
+html:not(:lang(ja)) .header .brand-text small{font-size:9px;letter-spacing:.24em}
+html:not(:lang(ja)) .header .desktop-nav{font-size:14px}
+html:not(:lang(ja)) .header .desktop-nav a{text-align:center;line-height:1.4}
+html:not(:lang(ja)) .hero .hero-copy h1{line-height:1.3;white-space:normal;letter-spacing:0}
+html[data-campus=school]:not(:lang(ja)) .hero h1{font-size:clamp(34px,3.6vw,62px)}
+html[data-campus=school]:not(:lang(ja)) .hero-description{line-height:1.8}
+html[data-campus=school]:not(:lang(ja)) .hero-copy{max-width:min(54%,710px)}
+html[data-campus=school]:not(:lang(ja)) .hero{height:auto;min-height:640px;padding-bottom:65px}
+html:not(:lang(ja)) .portal-card h3{font-size:clamp(20px,2.2vw,29px)}
+html:not(:lang(ja)) .character-card h3{letter-spacing:0;line-height:1.3}
+html:not(:lang(ja)) .notice-bar{height:auto;min-height:68px;flex-wrap:wrap;row-gap:5px}
+html:not(:lang(ja)) .notice-bar a{white-space:normal;line-height:1.6}
+html[data-campus=radio]:not(:lang(ja)) .hero-copy{width:43%;margin-left:6%}
+html[data-campus=radio]:not(:lang(ja)) .hero-copy h1{font-size:clamp(25px,2.8vw,62px)}
+html:not(:lang(ja)) .hero .hello{line-height:1.55}
+html:not(:lang(ja)) .hero .feature-actions .pill{font-size:clamp(13px,1vw,18px);padding-inline:1.2em;gap:7px;white-space:normal;text-align:center}
+html:not(:lang(ja)) .name b{font-size:clamp(18px,1.5vw,28px)}
+html:not(:lang(ja)) .name b span{display:block;font-size:.76em;margin:2px 0 0}
+html:not(:lang(ja)) .name small{display:none}
+html:not(:lang(ja)) .lines p{padding-right:24%}
+html:not(:lang(ja)) .footer-links{row-gap:8px;justify-content:center}
+html:not(:lang(ja)) .note-info{gap:5px 10px;line-height:1.6}
+html:not(:lang(ja)) .tabset button{line-height:1.45}
+html[data-campus=reader] .pages .pg{bottom:auto;top:10px}
+.luna-caption{font-size:13px;padding:10px 12px;color:var(--muted);text-align:left;line-height:1.65}
+.luna-caption summary{cursor:pointer}
+@media(min-width:761px) and (max-width:1110px){
+.header{padding-inline:2.5%;gap:12px}
+.header .brand{gap:6px}.header .brand-moon{font-size:36px}
+.header .admission-button{padding:10px 14px;font-size:12px}
+.header .desktop-nav,html:not(:lang(ja)) .header .desktop-nav{font-size:12px;gap:12px}
+}
+@media(max-width:1020px){
+.navbar .wrap{flex-flow:row wrap;align-items:center;gap:6px}
+.navbar .wrap .luna-lang{order:0;margin-left:auto}
+.navbar .wrap .brand{max-width:calc(100% - 76px)}
+.navbar .wrap ul{display:flex;order:2;max-width:100%;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:0;padding-inline:0;white-space:nowrap}
+.navbar .wrap ul li{flex:none}
+html:not(:lang(ja)) .navbar ul a{padding:5px 9px}
+}
+@media(max-width:940px){
+header .bar{gap:10px}
+.header .desktop-nav{display:none}
+.header .menu-button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;border:none;background:none}
+.header .menu-button span{display:block;width:22px;height:1.5px;background:#20364e}
+.header .admission-button{margin-left:auto}
+.header .mobile-nav:not([hidden]){display:flex;flex-direction:column;gap:10px}
+}
+@media(max-width:760px){
+.header{padding-inline:4%;gap:9px}
+.header .brand{gap:5px;margin-right:auto}
+.header .brand-moon{font-size:38px}
+.header .brand-text small{margin-top:5px}
+html[data-campus=school]:not(:lang(ja)) .hero-copy{max-width:100%}
+html[data-campus=school]:not(:lang(ja)) .hero h1{font-size:clamp(29px,7vw,39px)}
+html[data-campus=school]:not(:lang(ja)) .hero{padding-bottom:40px}
+html:not(:lang(ja)) .notice-bar{padding-block:15px}
+html:not(:lang(ja)) .portal-card .portal-title{gap:9px}
+html:not(:lang(ja)) .portal-card .portal-mark{flex:none;width:36px;height:36px}
+html:not(:lang(ja)) .portal-links a{max-width:100%;padding:9px 10px}
+}
+@media(max-width:720px){
+html[data-campus=radio]:not(:lang(ja)) .hero-copy{width:90%;margin-inline:auto}
+html[data-campus=radio]:not(:lang(ja)) .hero-copy h1{font-size:clamp(22px,5.55vw,35px)}
+html:not(:lang(ja)) .hero .hello{font-size:15px}
+html:not(:lang(ja)) .lines p{padding-right:0}
+html:not(:lang(ja)) .lower{flex-direction:column;gap:16px}
+html:not(:lang(ja)) .tabset button{max-width:100%}
+html:not(:lang(ja)) .name b{font-size:16px}
+html:not(:lang(ja)) .name b span{font-size:12px}
+}
+@media(max-width:600px){
+.luna-lang{min-width:52px;gap:3px;font-size:11px;height:34px}
+.luna-lang svg{width:15px;height:15px}
+.navbar .wrap .brand{max-width:calc(100% - 64px)}
+.navbar .wrap{flex-flow:row wrap!important;gap:5px}
+.header .admission-button{display:none}
+header .bar{gap:7px}
+header .bar .channel{font-size:0;gap:0;padding:0;width:33px;justify-content:center;margin-left:auto}
+header .bar .channel .ico{width:18px}
+header .branding{min-width:0;gap:5px}
+header .bar .name small{display:none}
+header .branding .emblem{width:30px;flex:none}
+header .name b{font-size:16px}
+html:not(:lang(ja)) .toc .row{gap:5px;grid-template-columns:2.3em minmax(0,1fr) auto}
+html:not(:lang(ja)) .toc .chip{max-width:76px;font-size:11px}
+html:not(:lang(ja)) nav.bar{gap:8px;font-size:12px}
+html:not(:lang(ja)) nav.bar .brand{font-size:14px}
+html:not(:lang(ja)) .feature h3{font-size:20px}
+html:not(:lang(ja)) .hero .wrap h1{font-size:clamp(28px,7vw,39px);line-height:1.4}
+html:not(:lang(ja)) .chibi+.label{font-size:13px}
+html:not(:lang(ja)) .idcard .quote-end{white-space:normal}
+html:not(:lang(ja)) .plcall .go{white-space:normal}
+}
+
+@media(max-width:1020px){
+  .navbar .wrap .brand{flex:1 1 0%;min-width:0;max-width:none!important}
+  .navbar .wrap .brand span{min-width:0;overflow-wrap:anywhere}
+  .navbar .wrap .brand svg{flex:none}
+  html:not(:lang(ja)) .navbar .wrap .brand{font-size:14.5px}
+  .navbar .wrap .brand small{font-size:10px}
+  html:not(:lang(ja)) .navbar .wrap .brand small{display:none}
+}
+html[data-campus=radio]:not(:lang(ja)) .hero .hero-copy h1{margin-inline:0}
+html[data-campus=reader]:lang(ja) .pages .pg{bottom:10px;top:auto}
+html:not(:lang(ja)) .name b,html:not(:lang(ja)) .hero .hero-copy h1{font-kerning:normal;-webkit-text-stroke:0}
+html[data-campus=radio]:not(:lang(ja)) .hero-copy h1,html[data-campus=radio]:not(:lang(ja)) .hello{font-family:Georgia,"Times New Roman","Noto Serif TC","Noto Serif KR",serif}
+html[data-campus=radio]:lang(th) .hero-copy h1,html[data-campus=radio]:lang(th) .hello{font-family:"Noto Sans Thai",Tahoma,system-ui,sans-serif}
+
+
+html:not(:lang(ja)) .idcard .nm{overflow-wrap:anywhere;font-size:clamp(15px,1.4vw,19px)}
+html:not(:lang(ja)) .idcard .nm small{font-weight:500}
+html:not(:lang(ja)) .idcard .hanko{white-space:nowrap;word-break:keep-all;overflow-wrap:normal}
+html:not(:lang(ja)) .idcard .ph{min-width:0}
+.luna-guide{margin:14px 8px 2px;padding-left:13px;border-left:2px solid #d2ab68;text-align:left;line-height:1.7;font-size:15px;overflow-wrap:anywhere}
+.luna-caption{padding:6px 8px 12px 21px;}
+html:not(:lang(ja)) .luna-caption p{font-family:"Yu Gothic","Noto Sans JP",system-ui,sans-serif}
+html:not(:lang(ja)) .mkt .bubble span,html:not(:lang(ja)) .wotd strong{overflow-wrap:anywhere}
+html:not(:lang(ja)) #sheet .label{line-height:1.5}
+html[data-campus=note]:not(:lang(ja)) .intro .say b{display:none}
+html[data-campus=note]:not(:lang(ja)) .intro .say b+*{margin-left:.25em}
+
